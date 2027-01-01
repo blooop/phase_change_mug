@@ -27,18 +27,16 @@ class TemperatureRecorderSubstance(TemperatureRecorderBase):
 
     substance = bch.EnumSweep(Substance, units="")
 
-    def __call__(self, **kwargs):
+    def benchmark(self):
         df = pd.read_csv("cocuno.csv")
         # df.set_index("time",inplace=True)
         # print(df)
-        tm = kwargs["time"]
+        tm = self.time
         dat = df.loc[df["time"] == tm]["temperature"]
         self.temperature = dat.values[0]
         self.temperature = 100.0
 
         # print(self.temperature)
-
-        # return dict(temperature=dat)
 
 
 def material_temps(
@@ -68,7 +66,7 @@ def material_temps(
     # print(df)
     # df.to_csv("cocuno.csv")
 
-    bench.report.append_tab(res.summarise_sweep())
+    bench.report.append_tab(res.to_sweep_summary())
     # bench.report.append(res.to_curve().overlay().opts(width=500, height=500))
     # bench.report.append(res.to_hv_dataset().to(hv.Table), "Temperature vs Time per mug")
     return bench

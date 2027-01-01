@@ -13,7 +13,7 @@ class TemperatureRecorderBase(bch.ParametrizedSweep):
         default=0, bounds=[0, duration], samples=int(duration) + 1, units="minutes"
     )
 
-    temperature = bch.ResultVar(units="deg C")
+    temperature = bch.ResultFloat(units="deg C")
 
     def __init__(self, **params):
         super().__init__(**params)
@@ -21,8 +21,7 @@ class TemperatureRecorderBase(bch.ParametrizedSweep):
         # self.temp_sense.get_data()
         self.start_time = time.time()
 
-    def __call__(self, **kwargs):
-        self.update_params_from_kwargs(**kwargs)
+    def benchmark(self):
         while True:
             cur_time = (time.time() - self.start_time) / 60.0
             print(f"waiting until time {self.time} > current time {cur_time}")
@@ -32,11 +31,10 @@ class TemperatureRecorderBase(bch.ParametrizedSweep):
 
         self.temp_sense.get_data()
         self.temperature = self.temp_sense.temperature
-        return self.get_results_values_as_dict()
 
     def poll(self):
         while True:
-            # self.__call__()
+            # self.benchmark()
             time.sleep(10)
 
 

@@ -2,6 +2,7 @@ from enum import auto
 
 import bencher as bch
 import holoviews as hv
+import panel as pn
 from strenum import StrEnum
 
 from phase_change_mug.temperature_recorder import TemperatureRecorderBase
@@ -46,11 +47,18 @@ def material_temps(
         const_vars=TemperatureRecorderSubstance.get_input_defaults(),
     )
 
-    bench.report.append_tab(res.summarise_sweep())
-    bench.report.append(res.to_curve().overlay().opts(width=500, height=500))
-    bench.report.append(res.to_hv_dataset().to(hv.Table), "Temperature vs Time per mug")
+    bench.report.append_tab(res.to_sweep_summary())
+    bench.report.append(res.to_hv_type(hv.Curve).overlay().opts(width=500, height=500))
+    # A holoviews Table next to the collapsed summary leaves the whole page blank, so use a pane
+    table = pn.pane.DataFrame(
+        res.to_dataset().to_dataframe().reset_index(),
+        width=500,
+        height=500,
+        styles={"overflow": "auto"},
+    )
+    bench.report.append(table, "Temperature vs Time per mug")
     return bench
 
 
 if __name__ == "__main__":
-    material_temps().show()
+    material_temps().report.show()

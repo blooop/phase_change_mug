@@ -10,9 +10,12 @@ requires-python = ">=3.10"
 
 
 dependencies = [
-  "numpy>=1.2,<=1.26.2",
-  "holobench>=1.2.0,<=1.2.3",
-  "paho-mqtt<=1.6.1,>=1.6.1",
+  "numpy>=1.2,<=2.2.6",
+  "holobench>=1.117.0,<=1.117.0",
+  "paho-mqtt>=2.0.0,<=2.2.0",
+  # panel needs linkify-it-py but sets no upper limit. Version 3 removed an API that markdown-it-py
+  # calls, so every markdown pane fails to render with it.
+  "linkify-it-py>=2.2.0,<3",
 ]
 
 [project.optional-dependencies]
@@ -37,7 +40,7 @@ Home = "https://github.com/blooop/phase_change_mug"
 name = "phase_change_mug"
 
 [build-system]
-requires = ["flit_core >=3.2,<4"]
+requires = ["flit_core >=3.2,<5"]
 build-backend = "flit_core.buildapi"
 
 
